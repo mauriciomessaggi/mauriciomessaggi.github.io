@@ -368,13 +368,13 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
         </select>
       </div>
       <div class="sfield sfield-preco">
-        <label for="f-preco">Preço</label>
+        <label for="f-preco">Valor</label>
         <select id="f-preco">
           <option value="">Todas as faixas</option>
-          <option value="ate350">Até 350 mil</option>
-          <option value="ate500">Até 500 mil</option>
-          <option value="ate1mi">Até 1 milhão</option>
-          <option value="acima1mi">Acima de 1 milhão</option>
+          <option value="ate300">Até R$ 300 mil</option>
+          <option value="300a500">R$ 300 mil a R$ 500 mil</option>
+          <option value="500a800">R$ 500 mil a R$ 800 mil</option>
+          <option value="acima800">Acima de R$ 800 mil</option>
         </select>
       </div>
       <div class="sfield sfield-ordem">
@@ -1019,10 +1019,10 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
       emptyState=document.getElementById('emptyState');
   function matchPreco(preco,f){
     if(!f)return true;
-    if(f==='ate350')return preco<=350000;
-    if(f==='ate500')return preco<=500000;
-    if(f==='ate1mi')return preco<=1000000;
-    return preco>1000000;
+    if(f==='ate300')return preco<=300000;
+    if(f==='300a500')return preco>300000&&preco<=500000;
+    if(f==='500a800')return preco>500000&&preco<=800000;
+    return preco>800000;
   }
   function applyFilters(){
     var terms=norm(fBusca.value).split(/\s+/).filter(Boolean);
