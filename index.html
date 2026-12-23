@@ -94,6 +94,9 @@ h2{font-size:clamp(2rem,4.6vw,3.1rem);max-width:18ch}
 .empty h3{font-size:1.6rem;margin-bottom:10px}
 .empty p{color:var(--muted);max-width:44ch;margin:0 auto}
 .empty .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:26px}
+.load-more{text-align:center;margin-top:38px}
+.load-more[hidden]{display:none}
+.load-more p{color:var(--muted);font-size:.92rem;margin-top:14px}
 .card{position:relative}
 .share-btn{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#1d231e;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.22)}
 .share-btn svg{width:20px;height:20px}
@@ -818,6 +821,10 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
         <a class="btn bronze" href="https://wa.me/5554993974897?text=Ol%C3%A1%2C%20Maur%C3%ADcio%21%20Procurei%20no%20seu%20site%20e%20n%C3%A3o%20achei%20o%20que%20busco.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener noreferrer">Me conta o que procura</a>
       </div>
     </div>
+    <div class="load-more" id="loadMoreWrap" hidden>
+      <button type="button" class="btn bronze" id="loadMore">Ver mais imóveis</button>
+      <p id="loadMoreCount" aria-live="polite"></p>
+    </div>
     <p class="note">Valores e disponibilidade de dezembro de 2026, sujeitos a confirmação. Não achou o que procura? Me conta o que você busca que eu seleciono opções para o seu perfil.</p>
   </div>
 </section>
@@ -1016,7 +1023,11 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
       fPreco=document.getElementById('f-preco'),fOrdem=document.getElementById('f-ordem'),
       resultCount=document.getElementById('resultCount'),
       clearBtn=document.getElementById('clearFilters'),
-      emptyState=document.getElementById('emptyState');
+      emptyState=document.getElementById('emptyState'),
+      loadMoreWrap=document.getElementById('loadMoreWrap'),
+      loadMoreBtn=document.getElementById('loadMore'),
+      loadMoreCount=document.getElementById('loadMoreCount');
+  var PAGE_SIZE=10,shown=PAGE_SIZE,currentOrder=items.slice();
   function matchPreco(preco,f){
     if(!f)return true;
     if(f==='ate300')return preco<=300000;
@@ -1024,18 +1035,19 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
     if(f==='500a800')return preco>500000&&preco<=800000;
     return preco>800000;
   }
-  function applyFilters(){
+  function applyFilters(reset){
+    if(reset!==false)shown=PAGE_SIZE;
     var terms=norm(fBusca.value).split(/\s+/).filter(Boolean);
     var ativos=terms.length||fBairro.value||fDorm.value||fVagas.value||fPreco.value||fOrdem.value!=='destaques';
     var visiveis=0;
-    items.forEach(function(it){
+    currentOrder.forEach(function(it){
       var ok=terms.every(function(t){return it.hay.indexOf(t)!==-1;})
         &&(!fBairro.value||it.bairro===fBairro.value)
         &&(!fDorm.value||it.dorm>=+fDorm.value)
         &&(!fVagas.value||it.vagas>=+fVagas.value)
         &&matchPreco(it.preco,fPreco.value);
-      it.el.hidden=!ok;
       if(ok)visiveis++;
+      it.el.hidden=!(ok&&visiveis<=shown);
     });
     resultCount.textContent=ativos
       ? visiveis+' de '+items.length+' imóveis'
@@ -1043,12 +1055,17 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
     clearBtn.hidden=!ativos;
     emptyState.hidden=visiveis!==0;
     grid.hidden=visiveis===0;
+    loadMoreWrap.hidden=visiveis<=shown;
+    loadMoreCount.textContent=visiveis
+      ? 'Mostrando '+Math.min(shown,visiveis)+' de '+visiveis+' imóveis'
+      : '';
   }
   function applySort(){
     var sorted=items.slice();
     if(fOrdem.value==='menor')sorted.sort(function(a,b){return a.preco-b.preco;});
     else if(fOrdem.value==='maior')sorted.sort(function(a,b){return b.preco-a.preco;});
     else sorted.sort(function(a,b){return a.ordem-b.ordem;});
+    currentOrder=sorted;
     sorted.forEach(function(it){grid.appendChild(it.el);});
   }
   function clearFilters(){
@@ -1062,6 +1079,7 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
   fOrdem.addEventListener('change',function(){applySort();applyFilters();});
   clearBtn.addEventListener('click',clearFilters);
   document.getElementById('emptyClear').addEventListener('click',clearFilters);
+  loadMoreBtn.addEventListener('click',function(){shown+=PAGE_SIZE;applyFilters(false);});
   applyFilters();
 
   var toast=document.getElementById('toast'),toastTimer=null;
