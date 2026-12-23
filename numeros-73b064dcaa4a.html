@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Números do site — Maurício Messaggi</title>
+<style>
+:root{--paper:#fbfaf7;--ink:#21251f;--muted:#64685e;--line:#e3ded2;--bronze:#8f6a3e;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--paper:#141714;--ink:#ece9e0;--muted:#a8ab9f;--line:#2c302a;--bronze:#c8a87e;--card:#1c201c}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);padding:28px 18px 60px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:1.7rem;font-weight:600}
+.sub{color:var(--muted);margin:6px 0 24px}
+h2{font-size:1.05rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);margin:34px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card b{display:block;font-size:1.9rem;line-height:1.1}
+.card span{color:var(--muted);font-size:.85rem}
+.linha{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:10px 2px;border-bottom:1px solid var(--line);align-items:center}
+.linha .barra{grid-column:1/-1;height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.linha .barra i{display:block;height:100%;background:var(--bronze);border-radius:99px}
+.linha small{color:var(--muted)}
+.linha a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums;font-weight:600}
+#status{color:var(--muted);margin-top:18px;font-size:.9rem}
+button{font:inherit;background:var(--bronze);color:#fff;border:0;border-radius:999px;padding:11px 22px;cursor:pointer;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Números do teu site</h1>
+<p class="sub">Contagem desde 23/12/2026 · só números, sem nome de ninguém · <span id="quando"></span></p>
+<div class="cards" id="cards"></div>
+<h2>De onde vieram</h2>
+<div id="origens"></div>
+<h2>Acessos por dia (14 dias)</h2>
+<div id="dias"></div>
+<h2>Imóveis mais abertos</h2>
+<div id="imoveis"></div>
+<p id="status">Carregando…</p>
+<button type="button" onclick="sessionStorage.removeItem('mm-numeros');location.reload()">Atualizar agora</button>
+</div>
+<script>
+var NS='mmstats-ebca9aaf3de528c8', API='https://abacus.jasoncameron.dev/get/'+NS+'/';
+var IMOVEIS=[{"c": "MM001", "t": "Loft para morar ou investir", "b": "Rio Branco", "p": "R$ 179.000"}, {"c": "MM002", "t": "Casa geminada com terraço", "b": "Cinquentenário", "p": "R$ 950.000"}, {"c": "MM003", "t": "Apartamento com sacada e vista", "b": "Rio Branco", "p": "R$ 994.000"}, {"c": "MM004", "t": "Sobrado com área gourmet", "b": "Vinhedos", "p": "R$ 799.900"}, {"c": "MM005", "t": "Apartamento semimobiliado no Lourdes", "b": "Nossa Senhora de Lourdes", "p": "R$ 750.000"}, {"c": "MM006", "t": "Sobrado com quiosque e pátio", "b": "Santa Lúcia", "p": "R$ 649.900"}, {"c": "MM007", "t": "Apartamento semimobiliado com sacada ampla", "b": "Pio X", "p": "R$ 490.000"}, {"c": "MM008", "t": "Apartamento mobiliado no Panazzolo", "b": "Panazzolo", "p": "R$ 265.000"}, {"c": "MM009", "t": "Casa térrea de esquina", "b": "Marechal Floriano", "p": "R$ 2.500.000"}, {"c": "MM010", "t": "Apartamento no Lourdes", "b": "Nossa Senhora de Lourdes", "p": "R$ 779.000"}, {"c": "MM011", "t": "Apartamento 100% mobiliado", "b": "Vinhedos", "p": "R$ 720.000"}, {"c": "MM012", "t": "Casa espaçosa para a família", "b": "Panazzolo", "p": "R$ 649.000"}, {"c": "MM013", "t": "Apartamento mobiliado", "b": "Vinhedos", "p": "R$ 429.000"}, {"c": "MM014", "t": "Apartamento no Cinquentenário", "b": "Cinquentenário", "p": "R$ 349.000"}, {"c": "MM015", "t": "Sobrado com entrada facilitada", "b": "São Giacomo", "p": "R$ 229.000"}, {"c": "MM016", "t": "Casa no Santa Catarina", "b": "Santa Catarina", "p": "R$ 2.497.000"}, {"c": "MM017", "t": "Casa no Ana Rech", "b": "Ana Rech", "p": "R$ 1.500.000"}, {"c": "MM018", "t": "Apartamento no Sanvitto", "b": "Sanvitto", "p": "R$ 776.191"}, {"c": "MM019", "t": "Apartamento no Desvio Rizzo", "b": "Desvio Rizzo", "p": "R$ 750.000"}, {"c": "MM020", "t": "Apartamento no De Zorzi", "b": "De Zorzi", "p": "R$ 325.000"}, {"c": "MM021", "t": "Casa no Vinhedos", "b": "Vinhedos", "p": "R$ 1.890.000"}, {"c": "MM022", "t": "Triplex no Santa Catarina", "b": "Santa Catarina", "p": "R$ 1.750.000"}, {"c": "MM023", "t": "Apartamento no Salgado Filho", "b": "Salgado Filho", "p": "R$ 329.000"}, {"c": "MM024", "t": "Apartamento no Centro", "b": "Centro", "p": "R$ 730.627"}, {"c": "MM025", "t": "Apartamento no Centro", "b": "Centro", "p": "R$ 550.457"}, {"c": "MM026", "t": "Apartamento no Exposição", "b": "Exposição", "p": "R$ 1.795.000"}, {"c": "MM027", "t": "Apartamento no Exposição", "b": "Exposição", "p": "R$ 2.595.000"}, {"c": "MM028", "t": "Apartamento no Exposição", "b": "Exposição", "p": "R$ 3.300.000"}, {"c": "MM029", "t": "Apartamento no Exposição", "b": "Exposição", "p": "R$ 3.500.000"}, {"c": "MM030", "t": "Apartamento no Exposição", "b": "Exposição", "p": "R$ 2.195.000"}, {"c": "MM031", "t": "Apartamento no Exposição", "b": "Exposição", "p": "R$ 2.450.000"}, {"c": "MM032", "t": "Apartamento no Panazzolo", "b": "Panazzolo", "p": "R$ 1.680.000"}, {"c": "MM033", "t": "Apartamento no Panazzolo", "b": "Panazzolo", "p": "R$ 1.650.000"}, {"c": "MM034", "t": "Apartamento no Panazzolo", "b": "Panazzolo", "p": "R$ 1.630.000"}, {"c": "MM035", "t": "Apartamento no Panazzolo", "b": "Panazzolo", "p": "R$ 2.040.000"}, {"c": "MM036", "t": "Apartamento no Panazzolo", "b": "Panazzolo", "p": "R$ 1.990.000"}, {"c": "MM037", "t": "Apartamento no Panazzolo", "b": "Panazzolo", "p": "R$ 940.000"}, {"c": "MM038", "t": "Apartamento no Panazzolo", "b": "Panazzolo", "p": "R$ 695.000"}, {"c": "MM039", "t": "Apartamento no Panazzolo", "b": "Panazzolo", "p": "R$ 975.000"}, {"c": "MM040", "t": "Apartamento no Panazzolo", "b": "Panazzolo", "p": "R$ 785.000"}, {"c": "MM041", "t": "Apartamento no Panazzolo", "b": "Panazzolo", "p": "R$ 1.250.000"}, {"c": "MM042", "t": "Apartamento no Panazzolo", "b": "Panazzolo", "p": "R$ 2.396.000"}, {"c": "MM043", "t": "Apartamento no Villagio Iguatemi", "b": "Villagio Iguatemi", "p": "R$ 519.000"}, {"c": "MM044", "t": "Apartamento no Sanvitto", "b": "Sanvitto", "p": "R$ 698.000"}, {"c": "MM045", "t": "Sobrado no Colina Sorriso", "b": "Colina Sorriso", "p": "R$ 479.000"}, {"c": "MM046", "t": "Duplex no Sanvitto", "b": "Sanvitto", "p": "R$ 798.535"}, {"c": "MM047", "t": "Duplex no Sanvitto", "b": "Sanvitto", "p": "R$ 825.142"}, {"c": "MM048", "t": "Duplex no Sanvitto", "b": "Sanvitto", "p": "R$ 1.242.315"}, {"c": "MM049", "t": "Apartamento no Sanvitto", "b": "Sanvitto", "p": "R$ 767.021"}, {"c": "MM050", "t": "Apartamento no Sanvitto", "b": "Sanvitto", "p": "R$ 725.986"}, {"c": "MM051", "t": "Apartamento no Sanvitto", "b": "Sanvitto", "p": "R$ 803.598"}, {"c": "MM052", "t": "Apartamento no Bela Vista", "b": "Bela Vista", "p": "R$ 545.000"}, {"c": "MM053", "t": "Apartamento no Bela Vista", "b": "Bela Vista", "p": "R$ 555.000"}, {"c": "MM054", "t": "Apartamento no Pio X", "b": "Pio X", "p": "R$ 600.000"}, {"c": "MM055", "t": "Apartamento no São José", "b": "São José", "p": "R$ 385.000"}, {"c": "MM056", "t": "Apartamento no Vila Horn", "b": "Vila Horn", "p": "R$ 689.000"}, {"c": "MM057", "t": "Apartamento no Santa Catarina", "b": "Santa Catarina", "p": "R$ 610.000"}];
+var ORIGENS=[['instagram','Instagram'],['facebook','Facebook'],['whatsapp','WhatsApp'],['google','Google'],['tiktok','TikTok'],['youtube','YouTube'],['outro-site','Outro site'],['direto','Direto / sem origem']];
+function dia(offset){var d=new Date(Date.now()-offset*864e5);try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(d);}catch(e){return d.toISOString().slice(0,10);}}
+function rotuloDia(iso){var p=iso.split('-');return p[2]+'/'+p[1];}
+var cache={};
+try{cache=JSON.parse(sessionStorage.getItem('mm-numeros')||'{}');}catch(e){}
+function buscar(chave){
+  if(cache[chave]!==undefined)return Promise.resolve(cache[chave]);
+  return fetch(API+chave,{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
+    .then(function(r){if(r.status===404)return{value:0};if(r.status===429)return new Promise(function(res){setTimeout(function(){cache[chave]=undefined;res(buscar(chave));},11000);});return r.json();})
+    .then(function(j){var v=(j&&typeof j.value==='number')?j.value:0;cache[chave]=v;return v;})
+    .catch(function(){return 0;});
+}
+function lote(chaves,progresso){
+  // respeita o limite do serviço: até 24 leituras, pausa, continua
+  var out={},i=0;
+  function passo(){
+    var fatia=chaves.slice(i,i+24);i+=fatia.length;
+    return Promise.all(fatia.map(function(c){return buscar(c).then(function(v){out[c]=v;});}))
+      .then(function(){if(progresso)progresso(Math.min(i,chaves.length),chaves.length);
+        if(i<chaves.length)return new Promise(function(r){setTimeout(r,10500);}).then(passo);return out;});
+  }
+  return passo();
+}
+function barras(el,itens){
+  var max=Math.max.apply(null,itens.map(function(x){return x[1];}).concat([1]));
+  el.innerHTML=itens.map(function(x){
+    return '<div class="linha"><span>'+x[0]+'</span><span class="num">'+x[1]+'</span>'
+      +'<span class="barra"><i style="width:'+Math.round(x[1]/max*100)+'%"></i></span></div>';
+  }).join('');
+}
+var status=document.getElementById('status');
+document.getElementById('quando').textContent='atualizado '+new Date().toLocaleString('pt-BR');
+var dias=[];for(var i=13;i>=0;i--)dias.push(dia(i));
+var chaves1=['acessos-total','whatsapp-total','instagram-cliques','vender-envios']
+  .concat(ORIGENS.map(function(o){return 'origem-'+o[0];}))
+  .concat(dias.map(function(d){return 'acessos-'+d;}));
+lote(chaves1).then(function(v){
+  var hoje=v['acessos-'+dia(0)]||0, ontem=v['acessos-'+dia(1)]||0;
+  var semana=dias.slice(7).reduce(function(a,d){return a+(v['acessos-'+d]||0);},0);
+  var cards=[[v['acessos-total']||0,'acessos no total'],[hoje,'hoje'],[ontem,'ontem'],[semana,'últimos 7 dias'],
+    [v['whatsapp-total']||0,'cliques no WhatsApp'],[v['instagram-cliques']||0,'cliques no Instagram'],
+    [v['vender-envios']||0,'“quero vender” enviados']];
+  document.getElementById('cards').innerHTML=cards.map(function(c){
+    return '<div class="card"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>';}).join('');
+  barras(document.getElementById('origens'),
+    ORIGENS.map(function(o){return[o[1],v['origem-'+o[0]]||0];}).sort(function(a,b){return b[1]-a[1];}));
+  barras(document.getElementById('dias'),dias.map(function(d){return[rotuloDia(d),v['acessos-'+d]||0];}));
+  status.textContent='Carregando os imóveis… (o contador gratuito pede uma pausa entre leituras)';
+  return lote(IMOVEIS.map(function(p){return 'imovel-'+p.c;}),function(feito,total){
+    status.textContent='Carregando os imóveis… '+feito+' de '+total;});
+}).then(function(v){
+  var ranking=IMOVEIS.map(function(p){return[p,v['imovel-'+p.c]||0];})
+    .sort(function(a,b){return b[1]-a[1];});
+  var max=Math.max.apply(null,ranking.map(function(x){return x[1];}).concat([1]));
+  document.getElementById('imoveis').innerHTML=ranking.map(function(x){
+    var p=x[0];
+    return '<div class="linha"><span><a href="/'+p.c+'.html"><b>'+p.c+'</b> · '+p.t+'</a> <small>'+p.b+' · '+p.p+'</small></span>'
+      +'<span class="num">'+x[1]+'</span><span class="barra"><i style="width:'+Math.round(x[1]/max*100)+'%"></i></span></div>';
+  }).join('');
+  try{sessionStorage.setItem('mm-numeros',JSON.stringify(cache));}catch(e){}
+  status.textContent='Pronto. Os números sobem conforme o pessoal entra e clica. A origem nem sempre aparece (Instagram/WhatsApp muitas vezes não informam) — nesses casos conta como “Direto”.';
+}).catch(function(){status.textContent='Não consegui carregar agora. Tenta “Atualizar agora” em alguns segundos.';});
+</script>
+</body>
+</html>
