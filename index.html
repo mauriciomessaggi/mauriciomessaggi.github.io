@@ -795,6 +795,13 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
   }
 })();
 </script>
+<script src="fotos-data-1.js"></script>
+<script src="fotos-data-2.js"></script>
+<script src="fotos-data-3.js"></script>
+<script src="fotos-data-4.js"></script>
+<script src="fotos-data-5.js"></script>
+<script src="fotos-data-6.js"></script>
+<script src="fotos-data-7.js"></script>
 <script>
 (function(){
   var BASE='https://mauriciomessaggi.github.io/';
@@ -894,10 +901,10 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
   function render(id){
     var im=IMOVEIS[id]; atual=id; indice=0;
     slides.innerHTML=im.fotos.map(function(cap,i){
-      return '<figure><img src="assets/'+im.slug+'-'+(i+1)+'.jpg" alt="'+esc(cap)+' — '+esc(im.titulo)+', '+esc(im.bairro)+'"'+(i>0?' loading="lazy"':'')+'><figcaption>'+esc(cap)+'</figcaption></figure>';
+      return '<figure><img src="'+FOTOS_DATA[im.slug+'-'+(i+1)]+'" alt="'+esc(cap)+' — '+esc(im.titulo)+', '+esc(im.bairro)+'"'+(i>0?' loading="lazy"':'')+'><figcaption>'+esc(cap)+'</figcaption></figure>';
     }).join('');
     thumbs.innerHTML=im.fotos.map(function(cap,i){
-      return '<button type="button" data-i="'+i+'" aria-label="Foto '+(i+1)+': '+esc(cap)+'" aria-current="'+(i===0)+'"><img src="assets/'+im.slug+'-'+(i+1)+'-t.jpg" alt="" loading="lazy"></button>';
+      return '<button type="button" data-i="'+i+'" aria-label="Foto '+(i+1)+': '+esc(cap)+'" aria-current="'+(i===0)+'"><img src="'+FOTOS_DATA[im.slug+'-'+(i+1)]+'" alt="" loading="lazy"></button>';
     }).join('');
     slides.scrollLeft=0; updateCount();
 
@@ -917,7 +924,7 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
 
     others.innerHTML=Object.keys(IMOVEIS).filter(function(k){return k!==id;}).map(function(k){
       var o=IMOVEIS[k];
-      return '<a href="#'+k+'"><img src="assets/'+o.slug+'-1-t.jpg" alt="" loading="lazy"><span><span class="t">'+esc(o.titulo)+'</span><br><span>'+esc(o.bairro)+'</span><br><span class="pr">'+esc(o.preco)+'</span></span></a>';
+      return '<a href="#'+k+'"><img src="'+FOTOS_DATA[o.slug+'-1']+'" alt="" loading="lazy"><span><span class="t">'+esc(o.titulo)+'</span><br><span>'+esc(o.bairro)+'</span><br><span class="pr">'+esc(o.preco)+'</span></span></a>';
     }).join('');
   }
   function updateCount(){
