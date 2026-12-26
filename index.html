@@ -1400,7 +1400,7 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
     var interesse=card?card.querySelector('a.interest').getAttribute('href'):'#';
     info.innerHTML=
       '<p class="detail-codigo">Código '+im.codigo+'</p>'+
-      '<p class="bairro">'+esc(im.bairro)+' · Caxias do Sul</p>'+
+      '<p class="bairro">'+esc(im.bairro)+(im.bairro.indexOf('Torres')>-1?'':' · Caxias do Sul')+'</p>'+
       '<h2>'+esc(im.titulo)+'</h2>'+
       '<p class="price">'+esc(im.preco)+(im.condicao?'<small>'+esc(im.condicao)+'</small>':'')+'</p>'+
       '<dl class="specgrid">'+im.specs.map(function(sp){return '<div><dt>'+esc(sp[0])+'</dt><dd>'+esc(sp[1])+'</dd></div>';}).join('')+'</dl>'+
