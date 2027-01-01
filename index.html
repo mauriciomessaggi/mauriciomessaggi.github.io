@@ -439,6 +439,24 @@ section[id]{scroll-margin-top:72px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8fb4bd;outline-offset:2px}
 @media(max-width:720px){nav .wrap{gap:10px;padding:0 14px}.brand{font-size:.78rem;letter-spacing:.1em;white-space:nowrap}.brand small{font-size:.5rem;letter-spacing:.26em}.navlinks{gap:12px}.navlinks a{font-size:.72rem;letter-spacing:.1em;padding:9px 2px}.navlinks a.cta{padding:8px 13px}}
 @media(max-width:560px){.hero .btn{white-space:normal;min-height:52px;padding:10px 8px;line-height:1.25}}
+/* Celular tela inteira 1jan (previa celular inteira 1 aprovada; notebook mantido) */
+.hero-scroll{display:none}
+@media(max-width:820px){
+ .hero{min-height:100vh;min-height:100svh;flex-direction:column}
+ .hero-photo-wrap{position:absolute;inset:0;width:100%;height:100%}
+ .hero-photo-wrap img{object-position:center 42%;filter:brightness(.86) saturate(.78)}
+ .hero-photo-wrap::after{content:"";position:absolute;inset:0;height:auto;background:linear-gradient(180deg,rgba(5,8,10,.38) 0%,rgba(13,42,52,.42) 34%,rgba(8,26,34,.62) 58%,rgba(5,8,10,.86) 82%,rgba(5,8,10,.95) 100%)}
+ .hero-flash{background:radial-gradient(ellipse 90% 42% at 50% 22%,rgba(255,255,255,.8),rgba(255,255,255,.26) 45%,transparent 72%)}
+ .hero .wrap{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:104px 20px max(74px,calc(env(safe-area-inset-bottom) + 62px))}
+ .hero-copy{width:100%;text-align:center}
+ .hero h1{font-size:clamp(3.1rem,14.5vw,4.3rem);text-shadow:0 6px 30px rgba(0,0,0,.45)}
+ .hero p.sub{margin-top:12px;font-size:1.02rem;color:#d7e4e8;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+ .hero .actions{width:min(84vw,440px);margin:28px auto 0;gap:12px}
+ .hero .btn{min-height:54px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+ .hero .btn.petrol{background:rgba(10,32,40,.84);border:1px solid rgba(255,255,255,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+ .hero-scroll{display:block;margin-top:20px;font-size:.88rem;letter-spacing:.04em;color:rgba(255,255,255,.82);text-shadow:0 2px 12px rgba(0,0,0,.6);opacity:0;animation:heroFade .6s ease 1.85s forwards}
+}
+@media(max-width:820px) and (prefers-reduced-motion:reduce){.hero-scroll{opacity:1;animation:none}}
 </style>
 </head>
 <body>
@@ -469,6 +487,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         <a class="btn petrol" href="https://wa.me/5554993974897?text=Ol%C3%A1%2C%20Maur%C3%ADcio%21%20Vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20im%C3%B3veis." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
         <a class="btn petrol" href="https://www.instagram.com/mauriciomessaggi_corretor/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
+      <p class="hero-scroll" aria-hidden="true">Role para ver os imóveis ↓</p>
     </div>
   </div>
 </header>
