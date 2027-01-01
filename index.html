@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
+<script>if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)window.scrollTo(0,0);</script>
 <title>Maurício Messaggi — Corretor de Imóveis em Caxias do Sul</title>
 <meta name="description" content="Apartamentos, casas e investimentos em Caxias do Sul/RS. Maurício Messaggi, corretor CRECI 76143.">
 <meta property="og:type" content="website">
@@ -280,9 +281,9 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
 @media(max-width:820px){.sell-grid{grid-template-columns:1fr}.sell-form .row{grid-template-columns:1fr}}
 
 /* ===== Capa petróleo/preto aprovada 1jan (prévia site certo 1) ===== */
-:root{--paper:#ffffff;--ink:#17242a;--muted:#5d6b70;--line:#dbe4e6;--card:#ffffff;--chip:#e8eff1;--dark:#0a2029;--bronze:#145263;--bronze-soft:#8fb4bd}
+:root{--petroleo:#0d2a34;--petroleo-fundo:#05080a;--petroleo-botao:#102c36;--petroleo-borda:#466e78;--petroleo-texto-suave:#b9cdd4;--preto:#10181c;--branco:#ffffff;--paper:#ffffff;--ink:#17242a;--muted:#5d6b70;--line:#dbe4e6;--card:#ffffff;--chip:#e8eff1;--dark:#0a2029;--bronze:#145263;--bronze-soft:#8fb4bd}
 @media (prefers-color-scheme:dark){:root{--paper:#ffffff;--ink:#17242a;--muted:#5d6b70;--line:#dbe4e6;--card:#ffffff;--chip:#e8eff1;--dark:#0a2029;--bronze:#145263;--bronze-soft:#8fb4bd}}
-.hero{min-height:100dvh;align-items:stretch;background:radial-gradient(ellipse 70% 55% at 12% 0%,rgba(40,110,125,.55),transparent 65%),linear-gradient(180deg,#0d2a34 0%,#05080a 100%);color:#fff}
+.hero{min-height:100dvh;align-items:stretch;background:radial-gradient(ellipse 70% 55% at 12% 0%,rgba(40,110,125,.55),transparent 65%),linear-gradient(180deg,var(--petroleo) 0%,var(--petroleo-fundo) 100%);color:#fff}
 .hero::after{display:none}
 .hero-photo-wrap{position:absolute;top:0;right:0;bottom:0;width:44%;overflow:hidden}
 .hero-photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center}
@@ -291,7 +292,7 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
 .hero h1{font-size:clamp(3.4rem,7vw,6.2rem);max-width:none;margin:0;line-height:1.02;color:#fff}
 .hero h1 .letra{display:inline-block;opacity:0;transform:translateY(26px);animation:letraEntra .55s cubic-bezier(.22,.61,.36,1) forwards}
 @keyframes letraEntra{to{opacity:1;transform:translateY(0)}}
-.hero p.sub{font-size:clamp(1rem,1.7vw,1.25rem);max-width:none;color:#b9cdd4;margin-top:14px;opacity:0;animation:heroFade .6s ease .75s forwards}
+.hero p.sub{font-size:clamp(1rem,1.7vw,1.25rem);max-width:none;color:var(--petroleo-texto-suave);margin-top:14px;opacity:0;animation:heroFade .6s ease .75s forwards}
 @keyframes heroFade{to{opacity:1}}
 .hero .actions{display:flex;flex-direction:column;gap:14px;margin-top:34px;max-width:560px}
 .hero .btn{min-height:58px;padding:14px 28px;font-size:.95rem;letter-spacing:.04em;text-transform:none;font-weight:600;justify-content:center;text-align:center;opacity:0;transform:translateY(18px);animation:botaoEntra .65s cubic-bezier(.22,.61,.36,1) forwards}
@@ -300,9 +301,9 @@ body.detail-open nav .brand,body.detail-open nav .navlinks a{color:var(--ink)}
 .hero .btn:nth-child(3){animation-delay:1.35s}
 .hero .btn:nth-child(4){animation-delay:1.55s}
 @keyframes botaoEntra{to{opacity:1;transform:translateY(0)}}
-.hero .btn.solid{background:#fff;color:#10181c}
-.hero .btn.petrol{background:#102c36;border:1px solid #466e78;color:#fff}
-.hero .destaque{margin-top:34px;padding-top:20px;border-top:1px solid #466e78;color:#b9cdd4;font-size:.95rem;max-width:560px;opacity:0;animation:heroFade .6s ease 1.8s forwards}
+.hero .btn.solid{background:var(--branco);color:var(--preto)}
+.hero .btn.petrol{background:var(--petroleo-botao);border:1px solid var(--petroleo-borda);color:var(--branco)}
+.hero .destaque{margin-top:34px;padding-top:20px;border-top:1px solid var(--petroleo-borda);color:var(--petroleo-texto-suave);font-size:.95rem;max-width:560px;opacity:0;animation:heroFade .6s ease 1.8s forwards}
 .hero-flash{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at 28% 30%,rgba(255,255,255,.85),rgba(255,255,255,.28) 34%,transparent 68%);animation:flashPuf .68s ease-out .03s forwards}
 @keyframes flashPuf{0%{opacity:0;transform:scale(.72)}35%{opacity:.75}100%{opacity:0;transform:scale(1.18)}}
 nav{opacity:0;animation:heroFade .6s ease .1s forwards}
@@ -314,11 +315,15 @@ nav.scrolled .navlinks a{color:var(--ink)}
 @media(min-width:821px){
  .hero-photo-wrap{inset:0;width:100%}
  .hero-photo-wrap img{object-position:center}
- .hero-photo-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,12,16,.94) 0%,rgba(8,32,41,.86) 36%,rgba(8,32,41,.42) 68%,rgba(8,32,41,.18) 100%),linear-gradient(to top,rgba(5,8,10,.78) 0%,transparent 48%)}
- .hero-copy{width:min(600px,54vw)}
- .hero .actions{max-width:460px}
- .hero .btn.petrol{background:rgba(16,44,54,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
- .hero .destaque{max-width:460px}
+ .hero-photo-wrap::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 72% 62% at 50% 52%,rgba(5,12,16,.72) 0%,rgba(8,32,41,.58) 48%,rgba(8,32,41,.34) 78%,rgba(5,8,10,.48) 100%),linear-gradient(to top,rgba(5,8,10,.72) 0%,transparent 52%)}
+ .hero .wrap{justify-content:center;padding:118px 32px 56px}
+ .hero-copy{width:min(760px,78vw);padding-left:0;margin-inline:auto;text-align:center}
+ .hero h1{font-size:clamp(4.2rem,7.2vw,6.4rem);letter-spacing:.01em;text-shadow:0 8px 34px rgba(0,0,0,.38)}
+ .hero p.sub{margin:16px auto 0;font-size:clamp(1.08rem,1.8vw,1.32rem)}
+ .hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:660px;margin:36px auto 0}
+ .hero .btn{min-height:60px;border-radius:999px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+ .hero .btn.petrol{background:rgba(16,44,54,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+ .hero .destaque{max-width:660px;margin-inline:auto}
  .brand,.navlinks a{color:#fff}
  nav.scrolled .brand,nav.scrolled .navlinks a{color:var(--ink)}
 }
@@ -370,12 +375,11 @@ body.lightbox-open{overflow:hidden}
 
 <nav id="nav" aria-label="Principal">
   <div class="wrap">
-    <a class="brand" href="#topo">Maurício Messaggi<small>Corretor de imóveis</small></a>
+    <a class="brand" href="./" aria-label="Voltar para a página inicial">Maurício Messaggi<small>Corretor de imóveis</small></a>
     <div class="navlinks">
       <a href="#imoveis">Imóveis</a>
       <a href="#vender">Quero vender</a>
       <a href="#como-trabalho">Como trabalho</a>
-      <a href="#simulador">Simulador</a>
       <a class="dicas" href="dicas.html">Dicas</a>
       <a class="cta" href="https://wa.me/5554993974897?text=Ol%C3%A1%2C%20Maur%C3%ADcio%21%20Vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20im%C3%B3veis." target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </div>
@@ -395,7 +399,6 @@ body.lightbox-open{overflow:hidden}
         <a class="btn petrol" href="https://wa.me/5554993974897?text=Ol%C3%A1%2C%20Maur%C3%ADcio%21%20Vim%20pelo%20seu%20site%20e%20quero%20conversar%20sobre%20im%C3%B3veis." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
         <a class="btn petrol" href="https://www.instagram.com/mauriciomessaggi_corretor/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
-      <p class="destaque">Em destaque &darr;</p>
     </div>
   </div>
 </header>
@@ -1546,12 +1549,44 @@ body.lightbox-open{overflow:hidden}
   }
   function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 
-  function loadFull(i){
+  var fullQueue=[],fullLoading={},fullBusy=false;
+  function applyFull(job){
+    if(!window.FOTOS_DATA||!FOTOS_DATA[job.hash])return;
+    if(atual!==job.id)return;
+    var img=slides.querySelectorAll('img')[job.i];
+    if(img&&!img.dataset.full){img.src=FOTOS_DATA[job.hash];img.dataset.full='1';}
+    if(!lightbox.hidden&&job.i===indice&&lbImg.src!==FOTOS_DATA[job.hash])lbImg.src=FOTOS_DATA[job.hash];
+    var decoded=new Image(); decoded.src=FOTOS_DATA[job.hash];
+    if(decoded.decode)decoded.decode().catch(function(){});
+  }
+  function processFullQueue(){
+    if(fullBusy)return;
+    var job=fullQueue.shift(); if(!job)return;
+    if(window.FOTOS_DATA&&FOTOS_DATA[job.hash]){applyFull(job);processFullQueue();return;}
+    if(fullLoading[job.hash]){processFullQueue();return;}
+    fullBusy=true; fullLoading[job.hash]=true;
+    var sc=document.createElement('script');
+    sc.src='fotos2/'+job.hash+'.js'; sc.async=true;
+    sc.onload=sc.onerror=function(){
+      delete fullLoading[job.hash]; fullBusy=false; applyFull(job); processFullQueue();
+    };
+    document.head.appendChild(sc);
+  }
+  function loadFull(i,front){
     var im=IMOVEIS[atual]; if(!im||i<0||i>=im.imgs.length)return;
-    var hash=im.imgs[i]; var img=slides.querySelectorAll('img')[i]; if(!img||img.dataset.full)return;
-    function apply(){ if(window.FOTOS_DATA&&FOTOS_DATA[hash]){img.src=FOTOS_DATA[hash];img.dataset.full='1'; if(!lightbox.hidden&&i===indice)lbImg.src=FOTOS_DATA[hash];} }
-    if(window.FOTOS_DATA&&FOTOS_DATA[hash]){apply();return;}
-    var sc=document.createElement('script'); sc.src='fotos2/'+hash+'.js'; sc.onload=apply; document.head.appendChild(sc);
+    var hash=im.imgs[i],job={id:atual,i:i,hash:hash};
+    if(window.FOTOS_DATA&&FOTOS_DATA[hash]){applyFull(job);return;}
+    var queued=-1;
+    for(var q=0;q<fullQueue.length;q++){if(fullQueue[q].hash===hash){queued=q;break;}}
+    if(queued>-1){
+      if(front){fullQueue.splice(queued,1);fullQueue.unshift(job);}
+    }else if(!fullLoading[hash]){
+      if(front)fullQueue.unshift(job);else fullQueue.push(job);
+    }
+    processFullQueue();
+  }
+  function preloadAround(center){
+    [center,center+1,center-1,center+2,center+3].forEach(function(i,n){loadFull(i,n===0);});
   }
   function render(id){
     var im=IMOVEIS[id];
@@ -1563,7 +1598,7 @@ body.lightbox-open{overflow:hidden}
     thumbs.innerHTML=im.fotos.map(function(cap,i){
       return '<button type="button" data-i="'+i+'" aria-label="Foto '+(i+1)+': '+esc(cap)+'" aria-current="'+(i===0)+'"><img src="'+THUMBS_DATA[im.slug][i]+'" alt="" loading="lazy"></button>';
     }).join('');
-    slides.scrollLeft=0; updateCount(); loadFull(0); loadFull(1);
+    slides.scrollLeft=0; updateCount(); preloadAround(0);
 
     var card=document.getElementById(id);
     var interesse=card?card.querySelector('a.interest').getAttribute('href'):'#';
@@ -1594,7 +1629,7 @@ body.lightbox-open{overflow:hidden}
     var im=IMOVEIS[atual]; if(!im)return;
     indice=Math.max(0,Math.min(im.fotos.length-1,i));
     slides.scrollTo({left:indice*slides.clientWidth,behavior:'smooth'});
-    updateCount(); loadFull(indice); loadFull(indice+1);
+    updateCount(); preloadAround(indice);
   }
   document.getElementById('galPrev').addEventListener('click',function(){goTo(indice-1);});
   document.getElementById('galNext').addEventListener('click',function(){goTo(indice+1);});
@@ -1608,7 +1643,7 @@ body.lightbox-open{overflow:hidden}
     lbImg.src=img?img.src:''; lbImg.alt=img?img.alt:'';
     lbCount.textContent=(indice+1)+' / '+im.fotos.length;
     lbCap.textContent=im.fotos[indice]||'';
-    loadFull(indice); loadFull(indice+1);
+    preloadAround(indice);
   }
   function openLightbox(i){
     goTo(i); showLightbox();
@@ -1645,7 +1680,7 @@ body.lightbox-open{overflow:hidden}
     requestAnimationFrame(function(){
       ticking=false;
       var i=Math.round(slides.scrollLeft/slides.clientWidth);
-      if(i!==indice){indice=i;updateCount();loadFull(i);loadFull(i+1);}
+      if(i!==indice){indice=i;updateCount();preloadAround(i);}
     });
   },{passive:true});
   document.addEventListener('keydown',function(e){
