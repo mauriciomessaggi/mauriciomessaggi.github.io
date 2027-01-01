@@ -369,6 +369,22 @@ nav.scrolled .navlinks a{color:var(--ink)}
 .lightbox .lb-mark{position:absolute;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:1;color:rgba(255,255,255,.72);font-size:.68rem;letter-spacing:.04em;text-shadow:0 1px 5px rgba(0,0,0,.7);pointer-events:none}
 @media(max-width:640px){.lightbox .lb-btn{width:48px;height:48px}.lightbox .lb-prev{left:8px}.lightbox .lb-next{right:8px}.lightbox .lb-mark{display:none}}
 body.lightbox-open{overflow:hidden}
+
+/* Glass hover + WhatsApp flutuante mais fino (1jan) */
+.wa-float{min-height:44px;padding:8px 18px 8px 14px;font-size:.94rem;gap:7px;transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease,filter .35s ease}
+.wa-float svg{width:23px;height:23px}
+@media(hover:hover) and (pointer:fine){
+ .navlinks a{position:relative;border-radius:999px;padding:9px 14px;transition:color .3s ease,background .35s ease,box-shadow .35s ease,transform .35s cubic-bezier(.22,.61,.36,1),backdrop-filter .35s ease}
+ .navlinks a:hover{background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.10) 55%,rgba(255,255,255,.22));box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,255,255,.42),0 10px 26px rgba(8,32,41,.20);backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5);transform:translateY(-1px) scale(1.035)}
+ nav.scrolled .navlinks a:hover{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(232,239,241,.38) 55%,rgba(255,255,255,.62));box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(20,82,99,.10),0 0 0 1px rgba(20,82,99,.24),0 10px 26px rgba(8,32,41,.14)}
+ .btn{position:relative;overflow:hidden;transition:transform .38s cubic-bezier(.22,.61,.36,1),background .35s ease,color .35s ease,box-shadow .38s ease,border-color .35s ease,filter .35s ease}
+ .btn::after{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 22%,rgba(255,255,255,.55) 48%,transparent 72%);transform:translateX(-130%);opacity:0;transition:transform .65s cubic-bezier(.22,.61,.36,1),opacity .3s ease}
+ .btn:hover{transform:translateY(-2px) scale(1.018);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(255,255,255,.48),0 16px 36px rgba(8,32,41,.26);filter:saturate(1.08) brightness(1.04)}
+ .btn:hover::after{transform:translateX(130%);opacity:1}
+ .hero .btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.2),0 0 0 1px rgba(255,255,255,.55),0 20px 44px rgba(0,0,0,.34)}
+ .wa-float:hover{transform:translateY(-2px) scale(1.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 1px rgba(255,255,255,.45),0 14px 34px rgba(18,140,80,.45);filter:brightness(1.05) saturate(1.08)}
+}
+@media (prefers-reduced-motion:reduce){.navlinks a,.btn,.btn::after,.wa-float{transition:none!important}.navlinks a:hover,.btn:hover,.wa-float:hover{transform:none!important}}
 </style>
 </head>
 <body>
