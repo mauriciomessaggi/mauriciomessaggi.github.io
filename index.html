@@ -385,6 +385,18 @@ body.lightbox-open{overflow:hidden}
  .wa-float:hover{transform:translateY(-2px) scale(1.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 1px rgba(255,255,255,.45),0 14px 34px rgba(18,140,80,.45);filter:brightness(1.05) saturate(1.08)}
 }
 @media (prefers-reduced-motion:reduce){.navlinks a,.btn,.btn::after,.wa-float{transition:none!important}.navlinks a:hover,.btn:hover,.wa-float:hover{transform:none!important}}
+
+/* Galeria foto inteira sem corte + miniaturas embaixo (1jan) */
+.slides{background:#0a2029;border-radius:18px}
+.slides figure{display:flex;align-items:center;justify-content:center;background:#0a2029;min-height:0}
+.slides img{width:100%;height:min(68dvh,640px);aspect-ratio:auto;object-fit:contain;object-position:center;background:#0a2029}
+.thumbs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:8px;margin-top:10px;padding:2px 2px 8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.thumbs button{flex:0 0 auto;width:76px;height:58px;border-radius:10px;scroll-snap-align:start;transition:transform .3s cubic-bezier(.22,.61,.36,1),border-color .3s ease,box-shadow .3s ease,opacity .3s ease;opacity:.72}
+.thumbs button img{object-fit:cover}
+.thumbs button[aria-current="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--bronze),0 8px 20px rgba(8,32,41,.22);opacity:1}
+@media(hover:hover) and (pointer:fine){.thumbs button:hover{transform:translateY(-2px) scale(1.04);opacity:1;box-shadow:0 0 0 1px rgba(255,255,255,.7),0 10px 24px rgba(8,32,41,.22)}}
+@media(max-width:900px){.slides img{height:min(58dvh,520px)}.thumbs button{width:68px;height:52px}}
+@media(max-width:560px){.slides img{height:min(52dvh,460px)}.thumbs button{width:62px;height:48px}}
 </style>
 </head>
 <body>
@@ -1614,7 +1626,7 @@ body.lightbox-open{overflow:hidden}
     thumbs.innerHTML=im.fotos.map(function(cap,i){
       return '<button type="button" data-i="'+i+'" aria-label="Foto '+(i+1)+': '+esc(cap)+'" aria-current="'+(i===0)+'"><img src="'+THUMBS_DATA[im.slug][i]+'" alt="" loading="lazy"></button>';
     }).join('');
-    slides.scrollLeft=0; updateCount(); preloadAround(0);
+    slides.scrollLeft=0; thumbs.scrollLeft=0; updateCount(); preloadAround(0);
 
     var card=document.getElementById(id);
     var interesse=card?card.querySelector('a.interest').getAttribute('href'):'#';
@@ -1639,7 +1651,7 @@ body.lightbox-open{overflow:hidden}
   function updateCount(){
     var im=IMOVEIS[atual]; if(!im)return;
     count.textContent=(indice+1)+' / '+im.fotos.length;
-    thumbs.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-current',String(i===indice));});
+    thumbs.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-current',String(i===indice)); if(i===indice&&b.scrollIntoView)b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});});
   }
   function goTo(i){
     var im=IMOVEIS[atual]; if(!im)return;
