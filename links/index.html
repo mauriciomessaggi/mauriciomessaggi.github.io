@@ -14,15 +14,15 @@
 <meta name="twitter:image" content="https://images.weserv.nl/?url=mauriciomessaggi.github.io/og-link-bio-v7.svg&amp;w=1200&amp;h=630&amp;output=jpg&amp;q=88">
 <style>*{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#12100d;color:#f6efe2;min-height:100dvh;display:flex;justify-content:center;overflow-x:hidden}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:radial-gradient(120% 70% at 50% 0%,#16404d 0%,#0d2a34 42%,#05080a 100%);color:#ffffff;min-height:100dvh;display:flex;justify-content:center;overflow-x:hidden}
 main{width:100%;max-width:460px;height:100dvh;max-height:100dvh;display:flex;flex-direction:column;text-align:center;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 .foto{width:100%;height:clamp(150px,38dvh,360px);flex:1 1 auto;min-height:0;object-fit:cover;object-position:center 32%;display:block;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
 h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(28px,4.6dvh,40px);line-height:1.1;margin-top:-24px;padding:0 12px;white-space:nowrap}
-.linha{width:150px;height:1px;background:#f5f2eb;margin:10px auto 16px;position:relative;opacity:.9}
-.linha::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#f5f2eb;transform:translate(-50%,-50%)}
-a.botao{flex:0 0 auto;display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;border-radius:16px;padding:clamp(11px,1.9dvh,16px) 18px;margin:5px 20px;background:#221e18;border:1px solid #3a342a;color:#faf6ec;font-size:16px;line-height:1.2}
+.linha{width:150px;height:1px;background:rgba(255,255,255,.85);margin:10px auto 16px;position:relative;opacity:.9}
+.linha::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#ffffff;transform:translate(-50%,-50%)}
+a.botao{flex:0 0 auto;display:flex;align-items:center;gap:14px;text-align:left;text-decoration:none;border-radius:20px;padding:clamp(11px,1.9dvh,16px) 18px;margin:5px 20px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(16,44,54,.28));border:1px solid rgba(255,255,255,.28);color:#ffffff;font-size:16px;line-height:1.2;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 28px rgba(0,0,0,.32)}
 a.botao svg{width:26px;height:26px;flex:0 0 26px}
-a.principal{background:#f5f2eb;color:#16120c;border-color:#f5f2eb}
+a.principal{background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,255,255,.82));color:#0d2a34;border-color:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #ffffff,0 12px 30px rgba(0,0,0,.35)}
 .seta{margin-left:auto;font-size:24px;line-height:1;opacity:.85}
 @media (max-height:720px){.foto{height:30dvh}h1{margin-top:-18px;font-size:clamp(25px,4.2dvh,34px)}.linha{margin:8px auto 12px}a.botao{padding:10px 16px;margin:4px 16px}}
 @media (max-height:600px){.foto{height:24dvh}a.botao{padding:11px 16px}}
@@ -38,7 +38,7 @@ a.botao:nth-of-type(4){animation-delay:.94s}
 
 /* --- prévia flash suave ao abrir --- */
 .brilho{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:0;
- background:radial-gradient(ellipse 90% 55% at 50% 18%,rgba(255,248,230,.55),rgba(255,248,230,0) 65%),
+ background:radial-gradient(ellipse 90% 55% at 50% 18%,rgba(220,242,248,.55),rgba(220,242,248,0) 65%),
  linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);
  background-size:100% 100%,250% 100%;background-position:50% 0,120% 0;
  animation:flashSuave 1.15s ease-out .08s forwards}
