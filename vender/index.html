@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quero vender meu imóvel — Maurício Messaggi</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#12100d;color:#f6efe2;min-height:100dvh;display:flex;justify-content:center}
+main{width:100%;max-width:460px;padding:28px 20px calc(20px + env(safe-area-inset-bottom))}
+h1{font-family:Georgia,serif;font-weight:500;font-size:32px;line-height:1.15;text-align:center}
+.sub{text-align:center;opacity:.75;font-size:15px;margin:10px 0 22px;line-height:1.4}
+label{display:block;font-size:13px;opacity:.8;margin:16px 2px 6px}
+input,select,textarea{width:100%;background:#221e18;border:1px solid #3a342a;color:#faf6ec;border-radius:14px;padding:14px 16px;font-size:16px;font-family:inherit}
+textarea{min-height:76px;resize:vertical}
+button{width:100%;margin-top:24px;background:#f5f2eb;color:#16120c;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:600;cursor:pointer}
+.nota{text-align:center;font-size:13px;opacity:.6;margin-top:14px;line-height:1.4}
+.voltar{display:block;text-align:center;margin-top:18px;color:#f6efe2;opacity:.7;font-size:14px}
+</style></head><body><main>
+<h1>Quero vender<br>meu imóvel</h1>
+<p class="sub">Conta rapidinho o que tu tem.<br>Eu te respondo no WhatsApp.</p>
+<label>Seu nome</label><input id="nome" placeholder="Ex.: Maria">
+<label>O que tu quer vender?</label>
+<select id="tipo"><option>Apartamento</option><option>Casa</option><option>Sobrado</option><option>Terreno</option><option>Outro</option></select>
+<label>Cidade e bairro</label><input id="local" placeholder="Ex.: Caxias do Sul, bairro Centro">
+<label>Dormitórios</label>
+<select id="dorm"><option>1</option><option selected>2</option><option>3</option><option>4 ou mais</option><option>Não se aplica</option></select>
+<label>Valor que tu imagina (opcional)</label><input id="valor" inputmode="numeric" placeholder="Ex.: R$ 450 mil">
+<label>Mais alguma coisa? (opcional)</label><textarea id="extra" placeholder="Ex.: mobiliado, 2 vagas, aceito permuta..."></textarea>
+<button id="enviar">Enviar pelo WhatsApp</button>
+<p class="nota">Sem cadastro. Ao enviar, abre teu WhatsApp<br>com a mensagem pronta pra mim.</p>
+<a class="voltar" href="../links/">‹ Voltar</a>
+</main><script>
+document.getElementById('enviar').onclick=function(){
+ var v=function(id){return document.getElementById(id).value.trim()};
+ var linhas=['Olá, Maurício! Quero vender meu imóvel.','',
+  'Nome: '+(v('nome')||'-'),
+  'Imóvel: '+v('tipo'),
+  'Cidade/bairro: '+(v('local')||'-'),
+  'Dormitórios: '+v('dorm')];
+ if(v('valor'))linhas.push('Valor que imagino: '+v('valor'));
+ if(v('extra'))linhas.push('Detalhes: '+v('extra'));
+ location.href='https://wa.me/5554993974897?text='+encodeURIComponent(linhas.join('\n'));
+};
+</script></body></html>
