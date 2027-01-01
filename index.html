@@ -414,6 +414,25 @@ body.lightbox-open{overflow:hidden}
 @media(max-width:900px){.slides{aspect-ratio:4/5;max-height:560px}.gal-btn{top:44%}}
 @media(max-width:560px){.slides{aspect-ratio:4/5;max-height:520px}}
 @media (prefers-reduced-motion:reduce){.slides img.main{transition:none}}
+
+/* Galeria centralizada 1jan: palco padrao, foto inteira sem zoom, WhatsApp fora das miniaturas */
+.gallery{--palco-w:min(100%,calc(min(640px,68dvh)*1.3333));min-width:0;max-width:100%}
+.detail-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.detail-info{min-width:0;max-width:100%}
+.slides{width:var(--palco-w);max-width:100%;aspect-ratio:4/3;max-height:none;margin-inline:auto;position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0}
+.slides figure{flex:0 0 100%;width:100%;min-width:100%;max-width:100%;height:100%;margin:0;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+.slides img.blur,.slides img.main{position:absolute;left:0;top:0;right:0;bottom:0;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;object-position:50% 50%}
+.slides img.main{object-fit:contain;background:transparent}
+.slides img.blur{object-fit:cover}
+.thumbs{width:var(--palco-w);max-width:100%;margin-inline:auto}
+.gal-btn.prev{left:calc((100% - var(--palco-w))/2 + 12px)}
+.gal-btn.next{right:calc((100% - var(--palco-w))/2 + 12px)}
+.gal-count{right:calc((100% - var(--palco-w))/2 + 14px)}
+body.detail-open .wa-float{display:none}
+#detalhe{padding-bottom:48px}
+.lightbox img#lbImg{max-width:100%;max-height:100%;object-fit:contain;object-position:50% 50%}
+@media(max-width:900px){.detail-grid{grid-template-columns:minmax(0,1fr)}.gallery{--palco-w:min(100%,calc(min(560px,68dvh)*.8))}.slides{aspect-ratio:4/5}}
+@media(max-width:560px){.gallery{--palco-w:min(100%,calc(min(520px,68dvh)*.8))}}
 </style>
 </head>
 <body>
@@ -1768,7 +1787,7 @@ body.lightbox-open{overflow:hidden}
       detalhe.hidden=false;
       document.body.classList.add('detail-open');
       window.scrollTo({top:0,left:0,behavior:'instant'});
-      requestAnimationFrame(function(){window.scrollTo({top:0,left:0,behavior:'instant'});});
+      requestAnimationFrame(function(){window.scrollTo({top:0,left:0,behavior:'instant'});slides.scrollLeft=indice*slides.clientWidth;});
       document.title=IMOVEIS[id].titulo+' — '+IMOVEIS[id].bairro+' | Maurício Messaggi';
     }else{
       waFloat.href=waGenerico;
